@@ -1,5 +1,6 @@
 import fs from "fs/promises";
 import { songToText } from "./songtotext.js";
+import { makeLines } from "./makesLines.js";
 
 const files = await fs.readdir(process.cwd());
 const [songFileName] = files.filter((s) => s.startsWith("song."));
@@ -11,5 +12,6 @@ console.log("Transcribing...")
 let res = await songToText(song);
 console.log("Finished transcribing");
 res = res.map((c) => ({text: c.text.trim(), timestamp: c.timestamp}))
-await fs.writeFile("out.json", JSON.stringify(res));
-console.log("res written to out.json");
+const wordsByLine = await makeLines(res, await fs.readFile("lyrics.txt", { encoding: "utf8" }));
+await fs.writeFile("out.txt", wordsByLine);
+console.log("things written to out.txt");
