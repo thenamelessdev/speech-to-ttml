@@ -1,0 +1,30 @@
+{
+  "name": "speech-to-ttml",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "start": "node .",
+    "build": "tsc",
+    "dev": "tsx src"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.31.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.31.0",
+  "type": "module",
+  "dependencies": {
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
