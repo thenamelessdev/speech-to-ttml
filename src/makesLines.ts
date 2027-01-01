@@ -4,6 +4,7 @@ export async function makeLines(song: { text: string, timestamp: [number, number
   const wordsByLine: string[] = [];
 
   for (const line of lyricsByLine) {
+    if (line === "" || line === " ") continue;
     const wordCount = line.split(" ").length;
     wordsByLine.push(words.splice(0, wordCount).join(" "));
   }
