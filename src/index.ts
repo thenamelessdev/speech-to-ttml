@@ -12,6 +12,7 @@ console.log("Transcribing...")
 let res = await songToText(song);
 console.log("Finished transcribing");
 res = res.map((c) => ({text: c.text.trim(), timestamp: c.timestamp}))
-const wordsByLine = await makeLines(res, await fs.readFile("lyrics.txt", { encoding: "utf8" }));
-await fs.writeFile("out.txt", wordsByLine.join("\n"));
-console.log("things written to out.txt");
+const lines = makeLines(res, await fs.readFile("lyrics.txt", { encoding: "utf8" }));
+await fs.writeFile("out.txt", lines.map((line) => line.text).join("\n"));
+await fs.writeFile("out.json", JSON.stringify(lines, null, 2));
+console.log("Lyrics written to out.txt; word timestamps written to out.json");

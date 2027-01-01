@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node .",
     "build": "tsc",
-    "dev": "tsx src"
+    "dev": "tsx src",
+    "test": "node --import tsx --test test/*.test.mjs"
   },
   "keywords": [],
   "author": "",
@@ -22,6 +23,7 @@
   "type": "module",
   "dependencies": {
     "@huggingface/transformers": "^4.4.0",
+    "diff": "^10.0.1",
     "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
