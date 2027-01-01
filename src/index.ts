@@ -8,7 +8,8 @@ console.log("Found song at", songFileName);
 const song = await fs.readFile(songFileName);
 
 console.log("Transcribing...")
-const res = await songToText(song);
+let res = await songToText(song);
 console.log("Finished transcribing");
+res = res.map((c) => ({text: c.text.trim(), timestamp: c.timestamp}))
 await fs.writeFile("out.json", JSON.stringify(res));
 console.log("res written to out.json");
