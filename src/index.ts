@@ -1,0 +1,12 @@
+import fs from "fs/promises";
+import { songToText } from "./songtotext.js";
+
+const files = await fs.readdir(process.cwd());
+const [songFileName] = files.filter((s) => s.startsWith("song."));
+if (!songFileName) throw new Error("No song found");
+console.log("Found song at", songFileName);
+const song = await fs.readFile(songFileName);
+
+console.log("Transcribing...")
+const res = await songToText(song);
+console.log(res);
