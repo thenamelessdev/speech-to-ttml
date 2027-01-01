@@ -9,4 +9,6 @@ const song = await fs.readFile(songFileName);
 
 console.log("Transcribing...")
 const res = await songToText(song);
-console.log(res);
+console.log("Finished transcribing");
+await fs.writeFile("out.json", JSON.stringify(res));
+console.log("res written to out.json");
