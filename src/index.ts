@@ -13,5 +13,5 @@ let res = await songToText(song);
 console.log("Finished transcribing");
 res = res.map((c) => ({text: c.text.trim(), timestamp: c.timestamp}))
 const wordsByLine = await makeLines(res, await fs.readFile("lyrics.txt", { encoding: "utf8" }));
-await fs.writeFile("out.txt", wordsByLine);
+await fs.writeFile("out.txt", wordsByLine.join("\n"));
 console.log("things written to out.txt");
