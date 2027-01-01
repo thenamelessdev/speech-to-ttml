@@ -14,7 +14,7 @@ export async function songToText(buffer: Buffer): Promise<{text: string, timesta
   );
 
   const res = await model(decoded, {
-    return_timestamps: true,
+    return_timestamps: "word",
     chunk_length_s: 30,
     stride_length_s: 5
   });
